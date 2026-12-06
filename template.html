@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#325aab">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="생체전기 모의고사">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>생체전기정보공학 모의고사</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fb;--surface:#fff;--text:#192338;--muted:#5e6b7e;--line:#d9e0ec;--brand:#325aab;--accent:#e9f0ff;--good:#17663e;--bad:#a62d2d;--goodbg:#e9f7ef;--badbg:#fff0ee}
+@media(prefers-color-scheme:dark){:root{--bg:#131923;--surface:#1d2634;--text:#eef2f9;--muted:#b2bdcc;--line:#3a485b;--brand:#9bbdff;--accent:#273c5e;--good:#82ddb0;--bad:#ffaaa3;--goodbg:#183d2c;--badbg:#4b2827}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,'Malgun Gothic',sans-serif}.wrap{max-width:800px;margin:auto;padding:28px 18px 70px}h1{font-size:1.6rem;margin:0 0 5px}h2{font-size:1.2rem}p{margin:8px 0}.muted{color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}button,.file{font:inherit;border-radius:8px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}button:hover,.file:hover{border-color:var(--brand)}button:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}.primary{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}.primary:disabled{opacity:.45;cursor:not-allowed}.file{display:inline-block;color:var(--brand);font-weight:700}input[type=file]{max-width:100%}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{white-space:pre-wrap;overflow-wrap:anywhere}.sources{padding-left:21px}.warning{color:var(--bad)}.question-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.9rem}.question{font-size:1.15rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}.choices{border:0;margin:14px 0;padding:0;display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--brand);background:var(--accent)}.choice input{margin-top:6px;flex:none}.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.numbers{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}.numbers button{padding:4px 8px;min-width:37px}#count-choices button{min-width:64px}#count-choices .selected{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}.numbers .current{border-color:var(--brand);color:var(--brand);font-weight:700}.numbers .answered{background:var(--accent)}.feedback{white-space:pre-wrap;overflow-wrap:anywhere}.correct{color:var(--good)}.incorrect{color:var(--bad)}.review-item{border-top:1px solid var(--line);padding:16px 0}.review-options{margin:8px 0;padding-left:24px}.review-options li{margin:3px 0;white-space:pre-wrap}.review-options .correct{font-weight:700}.review-options .incorrect{text-decoration:line-through}.score{font-size:1.5rem;font-weight:700}.badge{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
+</style>
+</head>
+<body><main class="wrap">
+<h1>생체전기정보공학 모의고사</h1><p class="muted">문제은행에서 고른 수만큼 무작위로 뽑고 보기를 섞어 풀어요.</p>
+<section id="setup" class="panel">
+<h2>문제은행</h2>
+<p>문제는 이 파일 안에 들어 있어 따로 업로드할 필요가 없습니다. 원본 폴더를 한 번 연결해 두면, 원본 Markdown을 고친 내용이 시험을 시작할 때마다 바로 반영됩니다.</p>
+<div class="row"><button id="link-folder" type="button">원본 폴더 연결</button><button id="reload-folder" type="button" hidden>원본 폴더에서 다시 읽기</button></div>
+<p id="source-mode" class="muted status" role="status"></p>
+<p class="muted">몇 문제를 고르든 In silico Protein Design 3문항(1·2번 중 1개, 3·4번 중 1개, 5·6번 중 1개)이 반드시 들어가고, 나머지는 다른 파일 전체에서 같은 확률로 뽑습니다.</p>
+<p class="muted">시험 제출 시 오답은 이 브라우저에 누적 저장되고 복습용 Markdown 파일이 자동으로 다운로드됩니다. 새로고침하거나 창을 닫으면 진행 중인 시험과 응답은 사라집니다.</p>
+<div class="row"><button id="export-mistakes" type="button">누적 오답 파일 받기</button><button id="clear-mistakes" type="button">오답 기록 지우기</button></div><p id="mistake-status" class="muted" role="status"></p>
+<div id="load-status" class="status" role="status">문제를 읽는 중입니다…</div>
+<ul id="source-list" class="sources"></ul>
+<p id="load-warning" class="warning status" role="alert"></p>
+<h2>문제 수</h2><div id="count-choices" class="row" role="radiogroup" aria-label="문제 수"></div>
+<div class="row"><button id="start" class="primary" type="button" disabled>40문제 시작</button><button id="open-bank" type="button" disabled>전체 문제은행 보기</button></div><p id="star-status" class="muted" role="status"></p>
+</section>
+<section id="exam" hidden>
+<div class="panel"><div class="question-meta"><span id="progress"></span><span id="answered"></span></div><p id="question" class="question"></p><button id="star-question" type="button" aria-pressed="false">☆ 별표</button><fieldset id="options" class="choices" aria-label="선택지"></fieldset><div class="nav"><button id="prev" type="button">이전 문제</button><button id="next" type="button">다음 문제</button></div><div id="numbers" class="numbers" aria-label="문제 이동"></div><div class="row"><button id="submit" class="primary" type="button">시험 제출</button><span class="muted">제출 후 정답과 해설을 확인합니다.</span></div></div>
+</section>
+<section id="bank" hidden><div class="panel"><h2>전체 문제은행</h2><p class="muted">불러온 파일의 모든 문항입니다. 별표를 눌러 표시하거나 해제하세요. 정답은 시험 제출 전 공개하지 않습니다.</p><div class="row"><button id="bank-back" type="button">처음 화면으로</button><label><input id="star-only" type="checkbox"> 별표 문제만 보기</label></div><p id="bank-status" class="muted" role="status"></p><div id="bank-list"></div></div></section>
+<section id="results" hidden><div class="panel"><h2>시험 결과</h2><p id="score" class="score"></p><p id="result-detail" class="muted"></p><div class="row"><button id="retry" class="primary" type="button">같은 문제 수로 새로 뽑기</button><button id="choose-files" type="button">처음 화면으로</button><button id="export-results" type="button">누적 오답 파일 다시 받기</button></div><p id="save-status" class="muted" role="status"></p></div><div class="panel"><h2>문제별 정답과 해설</h2><p class="muted">괄호 속 원본 기호는 원래 Markdown 해설의 선지 표기와 대조할 때 사용하세요.</p><div id="review"></div></div></section>
+</main>
+<script type="application/json" id="embedded-md">{"built":"","files":{}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), COUNTS=[10,20,30,40,50,60];
+let COUNT=40;
+let pool=[],fixedPool=[],exam=[],index=0;
+const FIXED_FILE='In_silico_Protein_Design.md',FIXED_GROUPS=[[1,2],[3,4],[5,6]];
+const allQ=()=>pool.concat(fixedPool);
+const clean=s=>s.replace(/\*\*/g,'').replace(/`/g,'').trim();
+function parseMarkdown(text,name){
+ const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+ let mode='',current=null,exCurrent=null,questions=[],explanations=new Map(),tableLines=[];
+ for(const line of lines){
+  const section=line.match(/^##\s+(문제|정답(?:표|\s*한눈에\s*보기)?|해설)\s*$/);
+  if(section){mode=section[1].startsWith('정답')?'keys':section[1];current=null;exCurrent=null;continue;}
+  if(mode==='문제'){
+   let m=line.match(/^\s*###\s*(\d+)\s*[.)]\s*(.+?)\s*$/)||line.match(/^\s*\*\*(\d+)\.\*\*\s*(.+?)\s*$/)||line.match(/^\s*\*\*(\d+)\.\s+(.+?)\*\*\s*$/)||line.match(/^\s*(\d+)\.\s+(.+?)\s*$/);
+   if(m){current={number:+m[1],question:clean(m[2]),options:[],source:name};questions.push(current);continue;}
+   m=line.match(/^\s*(?:[-*]\s+)?\(?([a-eA-E])\)\s*(.+?)\s*$/)||line.match(/^\s*(?:[-*]\s+)?([a-eA-E])[.]\s+(.+?)\s*$/);
+   if(m&&current){current.options.push({original:m[1].toLowerCase(),text:clean(m[2])});continue;}
+   if(current&&line.trim()&&current.options.length&&/^\s{2,}\S/.test(line)) current.options[current.options.length-1].text+='\n'+clean(line);
+  } else if(mode==='해설'){
+   const m=line.match(/^\s*\*\*(\d+)\.\s*(?:정답\s*)?\(?([a-eA-E])\)?\*\*\s*(.*)$/);
+   if(m){exCurrent=+m[1];if(explanations.has(exCurrent))throw Error('해설 번호 중복: '+exCurrent);explanations.set(exCurrent,{answer:m[2].toLowerCase(),text:clean(m[3])});continue;}
+   if(exCurrent!==null&&line.trim()&&!/^\s*(?:---|##\s)/.test(line)){const e=explanations.get(exCurrent);e.text+=(e.text?'\n':'')+clean(line);}
+  } else if(mode==='keys')tableLines.push(line);
+ }
+ const keys=new Map();function put(n,a){n=+n;a=a.toLowerCase();if(keys.has(n)&&keys.get(n)!==a)throw Error('정답표에서 '+n+'번의 정답이 충돌합니다.');keys.set(n,a);}
+ for(let i=0;i<tableLines.length;i++){
+  const line=tableLines[i],cells=line.trim().startsWith('|')?line.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim()):null;
+  if(cells){
+   if(cells.every(x=>/^\d+$/.test(x))&&tableLines[i+2]){const vals=tableLines[i+2].trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());cells.forEach((n,j)=>{if(/^[a-e]$/i.test(vals[j]||''))put(n,vals[j]);});}
+   for(let j=0;j+1<cells.length;j+=2)if(/^\d+$/.test(cells[j])&&/^[a-e]$/i.test(cells[j+1]))put(cells[j],cells[j+1]);
+  }else for(const m of line.matchAll(/(?:^|[·,;\s])\s*(\d+)\s*[.):]?\s*\(?([a-e])\)?(?=\s|[·,;]|$)/gi))put(m[1],m[2]);
+ }
+ const errors=[],valid=[],numbers=new Set();
+ for(const q of questions){
+  const e=explanations.get(q.number),key=keys.get(q.number),answer=e?.answer||key;
+  if(numbers.has(q.number)){errors.push(q.number+'번: 문제 번호 중복');continue;}numbers.add(q.number);
+  const expected='abcde'.slice(0,q.options.length);
+  if(![4,5].includes(q.options.length)||[...expected].some(x=>!q.options.some(o=>o.original===x))){errors.push(q.number+'번: a~d 또는 a~e 보기가 순서와 무관하게 하나씩 필요');continue;}
+  if(!answer||!q.options.some(o=>o.original===answer)){errors.push(q.number+'번: 정답을 찾지 못함');continue;}
+  if(key&&e&&key!==e.answer){errors.push(q.number+'번: 정답표와 해설의 정답이 다름');continue;}
+  q.answer=answer;q.explanation=e?.text||'';valid.push(q);
+ }
+ if(!questions.length)errors.push('문제 섹션 또는 문제 형식을 찾지 못함');
+ return {name,valid,errors};
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function make(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function show(id){for(const x of ['setup','exam','bank','results'])$(x).hidden=x!==id;window.scrollTo(0,0);}
+async function start(){
+ if(dirHandle)await readFolder(false);
+ const picks=FIXED_GROUPS.map(g=>{const c=fixedPool.filter(q=>g.includes(q.number));return c[Math.floor(Math.random()*c.length)];}).filter(Boolean);
+ if(picks.length<FIXED_GROUPS.length||pool.length<COUNT-picks.length){alert('문제가 부족해 시작할 수 없습니다. 위의 경고를 확인하세요.');return;}
+ exam=shuffle(picks.concat(shuffle(pool).slice(0,COUNT-picks.length))).map(q=>({...q,options:shuffle(q.options),selected:null}));index=0;show('exam');render();}
+function render(){
+ const q=exam[index];$('progress').textContent=`문제 ${index+1} / ${COUNT}`;$('answered').textContent=`응답 ${exam.filter(x=>x.selected!==null).length} / ${COUNT}`;
+ $('question').textContent=`${index+1}. ${q.question}`;updateStarButton($('star-question'),q);$('options').replaceChildren();
+ q.options.forEach((o,i)=>{const label=make('label',undefined,'choice');const input=make('input');input.type='radio';input.name='answer';input.value=o.original;input.checked=q.selected===o.original;input.addEventListener('change',()=>{q.selected=o.original;render();$('options').querySelector('input:checked')?.focus({preventScroll:true});});label.append(input,make('span',`${'abcde'[i]}. ${o.text}`));$('options').append(label);});
+ $('prev').disabled=index===0;$('next').disabled=index===COUNT-1;
+ $('numbers').replaceChildren();exam.forEach((x,i)=>{const b=make('button',String(i+1),`${i===index?'current ':''}${x.selected!==null?'answered':''}`);b.type='button';b.setAttribute('aria-label',`${i+1}번 ${x.selected===null?'미응답':'응답함'}`);if(i===index)b.setAttribute('aria-current','step');b.onclick=()=>{index=i;render();};$('numbers').append(b);});
+}
+const STAR_KEY='codex_mock_exam_stars_v1';
+let stars=new Set();let starsSaved=true;let starsReadable=true;
+try{const raw=localStorage.getItem(STAR_KEY);if(raw){const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||!parsed.every(x=>typeof x==='string'))throw Error('invalid');stars=new Set(parsed);}}catch(e){starsSaved=false;starsReadable=false;}
+function questionKey(q){return JSON.stringify([q.source,q.number,q.question]);}
+function updateStarButton(button,q){const marked=stars.has(questionKey(q));button.textContent=marked?'★ 별표됨':'☆ 별표';button.setAttribute('aria-pressed',String(marked));button.setAttribute('aria-label',marked?'별표 해제':'별표 표시');}
+function starStatus(){const loadedCount=allQ().filter(q=>stars.has(questionKey(q))).length;$('star-status').textContent=`불러온 문제 중 별표 ${loadedCount}문항 · 저장된 별표 전체 ${stars.size}문항${starsSaved?'':' · 브라우저에 저장되지 않아 창을 닫으면 사라집니다.'}`;}
+function toggleStar(q){const key=questionKey(q);if(stars.has(key))stars.delete(key);else stars.add(key);try{if(!starsReadable)throw Error('unreadable');localStorage.setItem(STAR_KEY,JSON.stringify([...stars]));starsSaved=true;}catch(e){starsSaved=false;}starStatus();}
+function renderBank(){const only=$('star-only').checked;const filtered=allQ().filter(q=>!only||stars.has(questionKey(q)));$('bank-status').textContent=`표시 ${filtered.length}문항 · 불러온 문제 중 별표 ${allQ().filter(q=>stars.has(questionKey(q))).length}문항${starsSaved?'':' · 이 창에서만 별표가 유지됩니다.'}`;const list=$('bank-list');list.replaceChildren();
+ for(const q of filtered){const box=make('article',undefined,'review-item');const row=make('div',undefined,'row');const btn=make('button');btn.type='button';updateStarButton(btn,q);btn.onclick=()=>{toggleStar(q);if(only)renderBank();else{updateStarButton(btn,q);$('bank-status').textContent=`표시 ${filtered.length}문항 · 불러온 문제 중 별표 ${allQ().filter(x=>stars.has(questionKey(x))).length}문항${starsSaved?'':' · 이 창에서만 별표가 유지됩니다.'}`;}};row.append(btn,make('span',`${q.source} ${q.number}번`,'badge'));box.append(row,make('p',q.question,'question'));list.append(box);}
+ if(!filtered.length)list.append(make('p',only?'표시한 별표 문제가 없습니다.':'불러온 문제가 없습니다.','muted'));
+}
+$('star-question').onclick=()=>{toggleStar(exam[index]);updateStarButton($('star-question'),exam[index]);};
+$('bank-back').onclick=()=>show('setup');$('open-bank').onclick=async()=>{if(dirHandle)await readFolder(false);renderBank();show('bank');};$('star-only').onchange=renderBank;
+starStatus();
+const MISTAKE_KEY='codex_mock_exam_mistakes_v1';
+let mistakeLog=[];let storageOk=true;let storageReadable=true;
+try{const stored=localStorage.getItem(MISTAKE_KEY);if(stored){const parsed=JSON.parse(stored);if(!Array.isArray(parsed))throw Error('invalid');mistakeLog=parsed;}}catch(e){storageOk=false;storageReadable=false;}
+function saveLog(){if(!storageReadable)return false;try{localStorage.setItem(MISTAKE_KEY,JSON.stringify(mistakeLog));storageOk=true;return true;}catch(e){storageOk=false;return false;}}
+function refreshMistakeStatus(){$('mistake-status').textContent=`누적 오답 ${mistakeLog.length}문항${storageOk?' · 이 브라우저에 저장됨':' · 브라우저 저장을 사용할 수 없어 이 창에서만 유지됨'}`;}
+function recordMistakes(questions){
+ let added=0;
+ for(const q of questions){if(q.selected===null||q.selected===q.answer)continue;
+  const id=JSON.stringify([q.source,q.number,q.question]);let entry=mistakeLog.find(x=>x.id===id);const now=new Date().toLocaleString('ko-KR');
+  const selected=q.options.find(o=>o.original===q.selected);const correct=q.options.find(o=>o.original===q.answer);
+  if(!entry){entry={id,source:q.source,number:q.number,question:q.question,count:0};mistakeLog.push(entry);}
+  Object.assign(entry,{count:entry.count+1,last:now,selected:selected?.text||'',correct:correct?.text||'',explanation:q.explanation||'해설이 없는 문제입니다.'});added++;
+ }
+ const saved=saveLog();refreshMistakeStatus();return {added,saved};
+}
+function mistakeMarkdown(){
+ const lines=['# 모의고사 누적 오답 및 복습','',`생성 시각: ${new Date().toLocaleString('ko-KR')}`,`누적 오답: ${mistakeLog.length}문항`,'','> 문제의 질문과 정답·해설을 바탕으로 복습하세요. 같은 문제가 다시 틀리면 횟수를 누적합니다. 미응답은 기록하지 않습니다.',''];
+ if(!mistakeLog.length)lines.push('아직 저장된 오답이 없습니다.','');
+ for(const [i,x] of mistakeLog.entries())lines.push(`## ${i+1}. ${x.question}`,'',`- 출처: ${x.source} ${x.number}번`,`- 틀린 횟수: ${x.count}회`,`- 최근 오답: ${x.last}`,'',`**마지막으로 고른 답:** ${x.selected}`,'',`**정답:** ${x.correct}`,'',`**다시 공부할 내용:** ${x.explanation}`,'','---','');
+ return lines.join('\n');
+}
+function exportMistakes(){const blob=new Blob([mistakeMarkdown()],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=make('a');a.href=url;a.download='모의고사_누적_오답.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('export-mistakes').onclick=exportMistakes;$('export-results').onclick=exportMistakes;
+$('clear-mistakes').onclick=()=>{if(!confirm('이 브라우저에 저장된 누적 오답 기록을 모두 지울까요? 다운로드한 파일은 지워지지 않습니다.'))return;mistakeLog=[];saveLog();refreshMistakeStatus();};
+refreshMistakeStatus();
+function submit(){const missed=exam.filter(q=>q.selected===null).length;if(!confirm(missed?`미응답 ${missed}문항이 있습니다. 제출할까요?`:'모의고사를 제출할까요?'))return;
+ const recorded=recordMistakes(exam);if(recorded.added)exportMistakes();$('save-status').textContent=recorded.added?`이번 시험 오답 ${recorded.added}문항을 ${recorded.saved?'브라우저에 저장하고':'현재 창에 기록하고'} 누적 오답 파일의 다운로드를 요청했습니다.${recorded.saved?'':' 브라우저 저장이 불가능하므로 다운로드 파일을 보관하세요.'}`:'이번 시험에 기록할 오답이 없습니다. 미응답은 기록하지 않습니다.';
+ const right=exam.filter(q=>q.selected===q.answer).length;$('score').textContent=`${right} / ${COUNT} 정답`;$('result-detail').textContent=`오답 ${COUNT-right-missed}문항 · 미응답 ${missed}문항`;$('review').replaceChildren();
+ exam.forEach((q,i)=>{const box=make('article',undefined,'review-item');box.append(make('p',`${i+1}. ${q.question}`,'question'),make('p',q.selected===null?'미응답':q.selected===q.answer?'정답':'오답',q.selected===q.answer?'correct':'incorrect'));
+ const list=make('ol',undefined,'review-options');list.type='a';q.options.forEach(o=>{const label=o.original===q.answer?'correct':o.original===q.selected?'incorrect':'';list.append(make('li',`${o.text} (원본 ${o.original})`,label));});box.append(list);
+ const displayed=q.options.findIndex(o=>o.original===q.answer);box.append(make('p',`정답: ${'abcde'[displayed]} · 원본 ${q.answer} · ${q.source} ${q.number}번`,'badge'));
+ box.append(make('p',q.explanation||'해설이 없는 문제입니다.','feedback'));$('review').append(box);});show('results');
+}
+
+function loadTexts(texts,mode){
+ const newPool=[],newFixed=[],problems=[];const list=$('source-list');list.replaceChildren();
+ for(const name of Object.keys(texts).sort()){
+  try{const res=parseMarkdown(texts[name],name);
+   if(name===FIXED_FILE)newFixed.push(...res.valid);else newPool.push(...res.valid);
+   list.append(make('li',`${name}: ${res.valid.length}문항${name===FIXED_FILE?' (매 회 3문항 고정 출제)':''}${res.errors.length?` · 제외 ${res.errors.length}문항`:''}`));
+   if(res.errors.length)problems.push(`${name}: ${res.errors.join(', ')}`);
+  }catch(err){problems.push(`${name}: ${err.message}`);}
+ }
+ const seen=new Set(),dups=new Set();for(const q of newPool.concat(newFixed)){const k=q.question.replace(/\s+/g,' ').trim();if(seen.has(k))dups.add(k);seen.add(k);}
+ if(dups.size)problems.push(`동일한 문제 제목 ${dups.size}개가 중복됩니다.`);
+ for(const g of FIXED_GROUPS)if(!newFixed.some(q=>g.includes(q.number)))problems.push(`${FIXED_FILE}에서 ${g.join('·')}번 문항을 찾지 못했습니다.`);
+ pool=newPool;fixedPool=newFixed;
+ $('load-status').textContent=`문제은행 ${pool.length+fixedPool.length}문항 (고정 출제용 ${fixedPool.length}문항 포함)`;
+ $('source-mode').textContent=mode;$('load-warning').textContent=problems.join('\n');
+ updateStartState();$('open-bank').disabled=!allQ().length;starStatus();
+}
+
+function updateStartState(){$('start').textContent=`${COUNT}문제 시작`;$('start').disabled=pool.length<COUNT-FIXED_GROUPS.length;
+ for(const b of $('count-choices').children){const on=+b.dataset.n===COUNT;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on));}}
+try{const saved=+localStorage.getItem('mock_exam_count');if(COUNTS.includes(saved))COUNT=saved;}catch(e){}
+for(const n of COUNTS){const b=make('button',`${n}문제`);b.type='button';b.dataset.n=n;b.setAttribute('role','radio');b.onclick=()=>{COUNT=n;try{localStorage.setItem('mock_exam_count',String(n));}catch(e){}updateStartState();};$('count-choices').append(b);}
+updateStartState();
+const EMBEDDED=JSON.parse(document.getElementById('embedded-md').textContent);
+function useEmbedded(note){loadTexts(EMBEDDED.files,`내장본 사용 중 (원본 기준 시각 ${EMBEDDED.built})${note?' · '+note:''}`);}
+// 원본 폴더 연결 (Chrome·Edge의 File System Access API)
+let dirHandle=null;
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('mock-exam-folder',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});}
+async function saveHandle(h){try{const db=await idb();db.transaction('h','readwrite').objectStore('h').put(h,'dir');}catch(e){}}
+async function loadHandle(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('h').objectStore('h').get('dir');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null);});}catch(e){return null;}}
+async function readFolder(ask){
+ try{
+  if(!dirHandle)return false;
+  let p=await dirHandle.queryPermission({mode:'read'});
+  if(p!=='granted'&&ask)p=await dirHandle.requestPermission({mode:'read'});
+  if(p!=='granted'){$('reload-folder').hidden=false;$('reload-folder').textContent='원본 폴더 읽기 허용';useEmbedded('원본 폴더를 읽으려면 위 버튼을 한 번 눌러 허용하세요.');return false;}
+  const texts={};let latest=0;
+  for await(const [name,entry] of dirHandle.entries()){if(entry.kind==='file'&&/\.md$/i.test(name)){const f=await entry.getFile();texts[name]=await f.text();latest=Math.max(latest,f.lastModified);}}
+  if(!Object.keys(texts).length){useEmbedded(`연결한 폴더(${dirHandle.name})에 .md 파일이 없습니다.`);return false;}
+  $('reload-folder').hidden=false;$('reload-folder').textContent='원본 폴더에서 다시 읽기';
+  loadTexts(texts,`원본 폴더 "${dirHandle.name}"에서 최신 내용을 읽었습니다 (가장 최근 수정 ${new Date(latest).toLocaleString('ko-KR')} · 읽은 시각 ${new Date().toLocaleTimeString('ko-KR')})`);
+  return true;
+ }catch(err){useEmbedded(`원본 폴더를 읽지 못했습니다: ${err.message}`);return false;}
+}
+$('link-folder').onclick=async()=>{
+ if(!window.showDirectoryPicker){alert('이 브라우저는 폴더 연결을 지원하지 않습니다. Chrome이나 Edge에서 열어 주세요. 지금은 내장본으로 풉니다.');return;}
+ try{dirHandle=await window.showDirectoryPicker({id:'quiz-md',mode:'read'});await saveHandle(dirHandle);await readFolder(true);}catch(e){if(e.name!=='AbortError')alert(e.message);}
+};
+$('reload-folder').onclick=()=>readFolder(true);
+(async()=>{useEmbedded();if(!window.showDirectoryPicker){$('link-folder').hidden=true;$('source-mode').textContent+=' · 이 브라우저는 폴더 연결을 지원하지 않아 내장본만 사용합니다.';return;}
+ dirHandle=await loadHandle();if(dirHandle)await readFolder(false);})();
+$('start').onclick=start;$('prev').onclick=()=>{if(index>0){index--;render();}};$('next').onclick=()=>{if(index<COUNT-1){index++;render();}};$('submit').onclick=submit;$('retry').onclick=start;$('choose-files').onclick=async()=>{if(dirHandle)await readFolder(false);show('setup');};
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");</script>
+</body></html>
