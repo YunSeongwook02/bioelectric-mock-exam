@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light dark;--bg:#f5f7fb;--surface:#fff;--text:#192338;--muted:#5e6b7e;--line:#d9e0ec;--brand:#325aab;--accent:#e9f0ff;--good:#17663e;--bad:#a62d2d;--goodbg:#e9f7ef;--badbg:#fff0ee}
 @media(prefers-color-scheme:dark){:root{--bg:#131923;--surface:#1d2634;--text:#eef2f9;--muted:#b2bdcc;--line:#3a485b;--brand:#9bbdff;--accent:#273c5e;--good:#82ddb0;--bad:#ffaaa3;--goodbg:#183d2c;--badbg:#4b2827}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,'Malgun Gothic',sans-serif}.wrap{max-width:800px;margin:auto;padding:28px 18px 70px}h1{font-size:1.6rem;margin:0 0 5px}h2{font-size:1.2rem}p{margin:8px 0}.muted{color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}button,.file{font:inherit;border-radius:8px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}button:hover,.file:hover{border-color:var(--brand)}button:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}.primary{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}.primary:disabled{opacity:.45;cursor:not-allowed}.file{display:inline-block;color:var(--brand);font-weight:700}input[type=file]{max-width:100%}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{white-space:pre-wrap;overflow-wrap:anywhere}.sources{padding-left:21px}.warning{color:var(--bad)}.question-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.9rem}.question{font-size:1.15rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}.choices{border:0;margin:14px 0;padding:0;display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--brand);background:var(--accent)}.choice input{margin-top:6px;flex:none}.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.numbers{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}.numbers button{padding:4px 8px;min-width:37px}#count-choices button{min-width:64px}#count-choices .selected{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}.numbers .current{border-color:var(--brand);color:var(--brand);font-weight:700}.numbers .answered{background:var(--accent)}.feedback{white-space:pre-wrap;overflow-wrap:anywhere}.correct{color:var(--good)}.incorrect{color:var(--bad)}.review-item{border-top:1px solid var(--line);padding:16px 0}.review-options{margin:8px 0;padding-left:24px}.review-options li{margin:3px 0;white-space:pre-wrap}.review-options .correct{font-weight:700}.review-options .incorrect{text-decoration:line-through}.score{font-size:1.5rem;font-weight:700}.badge{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,'Malgun Gothic',sans-serif}.wrap{max-width:800px;margin:auto;padding:28px 18px 70px}h1{font-size:1.6rem;margin:0 0 5px}h2{font-size:1.2rem}p{margin:8px 0}.muted{color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}button,.file{font:inherit;border-radius:8px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}button:hover,.file:hover{border-color:var(--brand)}button:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}.primary{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}.primary:disabled{opacity:.45;cursor:not-allowed}.file{display:inline-block;color:var(--brand);font-weight:700}input[type=file]{max-width:100%}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{white-space:pre-wrap;overflow-wrap:anywhere}.sources{padding-left:21px}.units{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.units label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.units label:has(input:checked){border-color:var(--brand);background:var(--accent)}.units input{margin-top:6px;flex:none}.units small{display:block;color:var(--muted)}#count-choices button:disabled{opacity:.4;cursor:not-allowed}.warning{color:var(--bad)}.question-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.9rem}.question{font-size:1.15rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}.choices{border:0;margin:14px 0;padding:0;display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}.choice:has(input:checked){border-color:var(--brand);background:var(--accent)}.choice input{margin-top:6px;flex:none}.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.numbers{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}.numbers button{padding:4px 8px;min-width:37px}#count-choices button{min-width:64px}#count-choices .selected{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}.numbers .current{border-color:var(--brand);color:var(--brand);font-weight:700}.numbers .answered{background:var(--accent)}.feedback{white-space:pre-wrap;overflow-wrap:anywhere}.correct{color:var(--good)}.incorrect{color:var(--bad)}.review-item{border-top:1px solid var(--line);padding:16px 0}.review-options{margin:8px 0;padding-left:24px}.review-options li{margin:3px 0;white-space:pre-wrap}.review-options .correct{font-weight:700}.review-options .incorrect{text-decoration:line-through}.score{font-size:1.5rem;font-weight:700}.badge{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
 </style>
 </head>
 <body><main class="wrap">
@@ -24,11 +24,13 @@
 <p>문제는 이 페이지 안에 들어 있어 따로 업로드할 필요가 없습니다.<span id="folder-help"> 원본 폴더를 한 번 연결해 두면, 원본 Markdown을 고친 내용이 시험을 시작할 때마다 바로 반영됩니다.</span></p>
 <div class="row"><button id="link-folder" type="button">원본 폴더 연결</button><button id="reload-folder" type="button" hidden>원본 폴더에서 다시 읽기</button></div>
 <p id="source-mode" class="muted status" role="status"></p>
-<p class="muted">몇 문제를 고르든 In silico Protein Design 3문항(1·2번 중 1개, 3·4번 중 1개, 5·6번 중 1개)이 반드시 들어가고, 나머지는 다른 파일 전체에서 같은 확률로 뽑습니다.</p>
+<p class="muted">선택한 단원에서만 출제합니다. In silico Protein Design을 선택해 두면 몇 문제를 고르든 그 3문항(1·2번 중 1개, 3·4번 중 1개, 5·6번 중 1개)이 반드시 들어가고, 나머지는 선택한 다른 단원 전체에서 같은 확률로 뽑습니다.</p>
 <p class="muted">시험 제출 시 오답은 이 브라우저에 누적 저장되고 복습용 Markdown 파일이 자동으로 다운로드됩니다. 새로고침하거나 창을 닫으면 진행 중인 시험과 응답은 사라집니다.</p>
 <div class="row"><button id="export-mistakes" type="button">누적 오답 파일 받기</button><button id="clear-mistakes" type="button">오답 기록 지우기</button></div><p id="mistake-status" class="muted" role="status"></p>
+<h2>단원 선택</h2>
+<div class="row"><button id="select-all" type="button">모두 선택</button><button id="select-none" type="button">모두 해제</button></div>
+<ul id="source-list" class="units"></ul>
 <div id="load-status" class="status" role="status">문제를 읽는 중입니다…</div>
-<ul id="source-list" class="sources"></ul>
 <p id="load-warning" class="warning status" role="alert"></p>
 <h2>문제 수</h2><div id="count-choices" class="row" role="radiogroup" aria-label="문제 수"></div>
 <div class="row"><button id="start" class="primary" type="button" disabled>40문제 시작</button><button id="open-bank" type="button" disabled>전체 문제은행 보기</button></div><p id="star-status" class="muted" role="status"></p>
@@ -93,7 +95,7 @@ function show(id){for(const x of ['setup','exam','bank','results'])$(x).hidden=x
 async function start(){
  if(dirHandle)await readFolder(false);
  const picks=FIXED_GROUPS.map(g=>{const c=fixedPool.filter(q=>g.includes(q.number));return c[Math.floor(Math.random()*c.length)];}).filter(Boolean);
- if(picks.length<FIXED_GROUPS.length||pool.length<COUNT-picks.length){alert('문제가 부족해 시작할 수 없습니다. 위의 경고를 확인하세요.');return;}
+ if(pool.length+picks.length<COUNT||pool.length<COUNT-picks.length){alert('선택한 단원의 문제가 부족합니다. 단원을 더 고르거나 문제 수를 줄여 주세요.');return;}
  exam=shuffle(picks.concat(shuffle(pool).slice(0,COUNT-picks.length))).map(q=>({...q,options:shuffle(q.options),selected:null}));index=0;show('exam');render();}
 function render(){
  const q=exam[index];$('progress').textContent=`문제 ${index+1} / ${COUNT}`;$('answered').textContent=`응답 ${exam.filter(x=>x.selected!==null).length} / ${COUNT}`;
@@ -150,26 +152,46 @@ function submit(){const missed=exam.filter(q=>q.selected===null).length;if(!conf
  box.append(make('p',q.explanation||'해설이 없는 문제입니다.','feedback'));$('review').append(box);});show('results');
 }
 
+let bank={},titles={},selected=null;
+const SEL_KEY='mock_exam_units_v1';
+try{const s=JSON.parse(localStorage.getItem(SEL_KEY));if(Array.isArray(s))selected=new Set(s);}catch(e){}
+function unitTitle(text,name){const m=text.match(/^#\s+(.+)$/m);let t=m?m[1]:'';t=t.replace(/\([^)]*(문제|지선다)[^)]*\)/g,'').replace(/(종합\s*)?퀴즈|기말 대비|시험 대비|객관식 문제 수정본/g,'').replace(/^Ch\d+\s*/,'').replace(/\s*—\s*/g,' — ').replace(/^[\s—-]+|[\s—-]+$/g,'').replace(/\s{2,}/g,' ').trim();return t||name.replace(/\.md$/i,'');}
+function saveSel(){try{localStorage.setItem(SEL_KEY,JSON.stringify([...selected]));}catch(e){}}
 function loadTexts(texts,mode){
- const newPool=[],newFixed=[],problems=[];const list=$('source-list');list.replaceChildren();
+ const problems=[];bank={};titles={};
  for(const name of Object.keys(texts).sort()){
-  try{const res=parseMarkdown(texts[name],name);
-   if(name===FIXED_FILE)newFixed.push(...res.valid);else newPool.push(...res.valid);
-   list.append(make('li',`${name}: ${res.valid.length}문항${name===FIXED_FILE?' (매 회 3문항 고정 출제)':''}${res.errors.length?` · 제외 ${res.errors.length}문항`:''}`));
+  try{const res=parseMarkdown(texts[name],name);bank[name]=res.valid;titles[name]=unitTitle(texts[name],name);
    if(res.errors.length)problems.push(`${name}: ${res.errors.join(', ')}`);
   }catch(err){problems.push(`${name}: ${err.message}`);}
  }
- const seen=new Set(),dups=new Set();for(const q of newPool.concat(newFixed)){const k=q.question.replace(/\s+/g,' ').trim();if(seen.has(k))dups.add(k);seen.add(k);}
+ const all=Object.values(bank).flat();const seen=new Set(),dups=new Set();for(const q of all){const k=q.question.replace(/\s+/g,' ').trim();if(seen.has(k))dups.add(k);seen.add(k);}
  if(dups.size)problems.push(`동일한 문제 제목 ${dups.size}개가 중복됩니다.`);
- for(const g of FIXED_GROUPS)if(!newFixed.some(q=>g.includes(q.number)))problems.push(`${FIXED_FILE}에서 ${g.join('·')}번 문항을 찾지 못했습니다.`);
- pool=newPool;fixedPool=newFixed;
- $('load-status').textContent=`문제은행 ${pool.length+fixedPool.length}문항 (고정 출제용 ${fixedPool.length}문항 포함)`;
+ if(bank[FIXED_FILE])for(const g of FIXED_GROUPS)if(!bank[FIXED_FILE].some(q=>g.includes(q.number)))problems.push(`${FIXED_FILE}에서 ${g.join('·')}번 문항을 찾지 못했습니다.`);
+ if(!selected)selected=new Set(Object.keys(bank));
+ const list=$('source-list');list.replaceChildren();
+ for(const name of Object.keys(bank)){
+  const li=make('li');const label=make('label');const cb=make('input');cb.type='checkbox';cb.value=name;cb.checked=selected.has(name);
+  cb.onchange=()=>{cb.checked?selected.add(name):selected.delete(name);saveSel();applySelection();};
+  const span=make('span',`${name.replace(/\.md$/i,'')} · ${bank[name].length}문항${name===FIXED_FILE?' (선택 시 매 회 3문항 고정)':''}`);span.append(make('small',titles[name]));
+  label.append(cb,span);li.append(label);list.append(li);
+ }
  $('source-mode').textContent=mode;$('load-warning').textContent=problems.join('\n');
+ applySelection();
+}
+function applySelection(){
+ pool=[];fixedPool=[];
+ for(const [name,qs] of Object.entries(bank)){if(!selected.has(name))continue;if(name===FIXED_FILE)fixedPool=qs.slice();else pool.push(...qs);}
+ const units=Object.keys(bank).filter(n=>selected.has(n)).length;
+ $('load-status').textContent=`선택한 단원 ${units}/${Object.keys(bank).length}개 · 출제 가능 ${pool.length+(fixedPool.length?FIXED_GROUPS.length:0)}문항 (전체 문제은행 ${Object.values(bank).flat().length}문항)`;
  updateStartState();$('open-bank').disabled=!allQ().length;starStatus();
 }
+function available(){return pool.length+(fixedPool.length?FIXED_GROUPS.length:0);}
+$('select-all').onclick=()=>{selected=new Set(Object.keys(bank));saveSel();for(const c of $('source-list').querySelectorAll('input'))c.checked=true;applySelection();};
+$('select-none').onclick=()=>{selected=new Set();saveSel();for(const c of $('source-list').querySelectorAll('input'))c.checked=false;applySelection();};
 
-function updateStartState(){$('start').textContent=`${COUNT}문제 시작`;$('start').disabled=pool.length<COUNT-FIXED_GROUPS.length;
- for(const b of $('count-choices').children){const on=+b.dataset.n===COUNT;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on));}}
+function updateStartState(){const av=available();$('start').textContent=`${COUNT}문제 시작`;$('start').disabled=av<COUNT;
+ for(const b of $('count-choices').children){const n=+b.dataset.n,on=n===COUNT;b.disabled=n>av;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on));}
+ if(av<COUNT)$('start').textContent=av?`선택한 단원은 ${av}문항뿐이라 ${COUNT}문제를 낼 수 없어요`:'단원을 하나 이상 선택하세요';}
 try{const saved=+localStorage.getItem('mock_exam_count');if(COUNTS.includes(saved))COUNT=saved;}catch(e){}
 for(const n of COUNTS){const b=make('button',`${n}문제`);b.type='button';b.dataset.n=n;b.setAttribute('role','radio');b.onclick=()=>{COUNT=n;try{localStorage.setItem('mock_exam_count',String(n));}catch(e){}updateStartState();};$('count-choices').append(b);}
 updateStartState();
