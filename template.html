@@ -21,7 +21,7 @@
 <h1>생체전기정보공학 모의고사</h1><p class="muted">문제은행에서 고른 수만큼 무작위로 뽑고 보기를 섞어 풀어요.</p>
 <section id="setup" class="panel">
 <h2>문제은행</h2>
-<p>문제는 이 파일 안에 들어 있어 따로 업로드할 필요가 없습니다. 원본 폴더를 한 번 연결해 두면, 원본 Markdown을 고친 내용이 시험을 시작할 때마다 바로 반영됩니다.</p>
+<p>문제는 이 페이지 안에 들어 있어 따로 업로드할 필요가 없습니다.<span id="folder-help"> 원본 폴더를 한 번 연결해 두면, 원본 Markdown을 고친 내용이 시험을 시작할 때마다 바로 반영됩니다.</span></p>
 <div class="row"><button id="link-folder" type="button">원본 폴더 연결</button><button id="reload-folder" type="button" hidden>원본 폴더에서 다시 읽기</button></div>
 <p id="source-mode" class="muted status" role="status"></p>
 <p class="muted">몇 문제를 고르든 In silico Protein Design 3문항(1·2번 중 1개, 3·4번 중 1개, 5·6번 중 1개)이 반드시 들어가고, 나머지는 다른 파일 전체에서 같은 확률로 뽑습니다.</p>
@@ -199,7 +199,7 @@ $('link-folder').onclick=async()=>{
  try{dirHandle=await window.showDirectoryPicker({id:'quiz-md',mode:'read'});await saveHandle(dirHandle);await readFolder(true);}catch(e){if(e.name!=='AbortError')alert(e.message);}
 };
 $('reload-folder').onclick=()=>readFolder(true);
-(async()=>{useEmbedded();if(!window.showDirectoryPicker){$('link-folder').hidden=true;$('source-mode').textContent+=' · 이 브라우저는 폴더 연결을 지원하지 않아 내장본만 사용합니다.';return;}
+(async()=>{useEmbedded();if(!window.showDirectoryPicker){$('link-folder').hidden=true;$('folder-help').hidden=true;return;}
  dirHandle=await loadHandle();if(dirHandle)await readFolder(false);})();
 $('start').onclick=start;$('prev').onclick=()=>{if(index>0){index--;render();}};$('next').onclick=()=>{if(index<COUNT-1){index++;render();}};$('submit').onclick=submit;$('retry').onclick=start;$('choose-files').onclick=async()=>{if(dirHandle)await readFolder(false);show('setup');};
 </script>
