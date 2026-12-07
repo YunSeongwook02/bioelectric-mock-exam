@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#325aab">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="생체전기 OX">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>생체전기정보공학 OX 퀴즈</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fb;--surface:#fff;--text:#192338;--muted:#5e6b7e;--line:#d9e0ec;--brand:#325aab;--accent:#e9f0ff;--o:#2f62c9;--obg:#e8f0ff;--x:#c23b3b;--xbg:#fff0ee;--good:#17663e;--bad:#a62d2d;--goodbg:#e9f7ef;--badbg:#fff0ee;--warn:#8a5a00;--warnbg:#fff6e0}
+@media(prefers-color-scheme:dark){:root{--bg:#131923;--surface:#1d2634;--text:#eef2f9;--muted:#b2bdcc;--line:#3a485b;--brand:#9bbdff;--accent:#273c5e;--o:#9bbdff;--obg:#22375a;--x:#ffaaa3;--xbg:#4b2827;--good:#82ddb0;--bad:#ffaaa3;--goodbg:#183d2c;--badbg:#4b2827;--warn:#ffd27a;--warnbg:#3d3218}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:auto;padding:22px 16px calc(120px + env(safe-area-inset-bottom))}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 10px}p{margin:6px 0}.muted{color:var(--muted)}small{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+button{font:inherit;border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.primary{background:var(--brand);color:var(--surface);border-color:var(--brand);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--brand);color:var(--brand);font-weight:700}
+.units{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.units label{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}
+.units label:has(input:checked){border-color:var(--brand);background:var(--accent)}
+.units span{flex:1}.units small{white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.field{margin:14px 0 0}.field>b{display:block;margin-bottom:6px;font-size:.95rem}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--brand);transition:width .2s}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.88rem;align-items:center}
+.star{border:0;background:none;padding:2px 6px;font-size:1.35rem;line-height:1;color:var(--muted)}.star[aria-pressed=true]{color:#e0a100}
+.stmt{font-size:1.14rem;font-weight:650;margin:10px 0 4px;line-height:1.7}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.dock .in{max-width:760px;margin:auto;display:flex;gap:10px}
+.ox{flex:1;height:76px;font-size:2.4rem;font-weight:800;border-width:2px;border-radius:16px}
+.ox.o{color:var(--o);border-color:var(--o);background:var(--obg)}.ox.x{color:var(--x);border-color:var(--x);background:var(--xbg)}
+.next{flex:1;height:60px;font-size:1.1rem}
+.fb{border-radius:12px;padding:13px 15px;margin-top:14px;border:1px solid}
+.fb.good{background:var(--goodbg);border-color:var(--good)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb .head{font-weight:800;font-size:1.05rem}.fb.good .head{color:var(--good)}.fb.bad .head{color:var(--bad)}
+.ans{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-weight:800;border:2px solid;margin:0 2px}
+.ans.O{color:var(--o);border-color:var(--o)}.ans.X{color:var(--x);border-color:var(--x)}
+.exp{margin-top:8px}.warn{color:var(--warn);background:var(--warnbg);border-radius:4px;padding:0 3px}
+code{font-size:.92em;background:var(--accent);padding:0 4px;border-radius:4px}
+.score{font-size:2.6rem;font-weight:800;line-height:1.2}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td.num,th.num{text-align:right;white-space:nowrap}
+.wrong{border-top:1px solid var(--line);padding:12px 0}.wrong:first-of-type{border-top:0}
+.hidden{display:none!important}
+.link{background:none;border:0;color:var(--brand);padding:4px 0;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="setup">
+  <h1>생체전기정보공학 OX 퀴즈</h1>
+  <p class="muted">문장을 읽고 O / X를 고르면 바로 정답과 해설(근거 페이지 포함)이 나와요.</p>
+
+  <div class="panel">
+    <div class="field" style="margin-top:0"><b>문제 범위</b>
+      <div class="seg" id="scope">
+        <button type="button" data-v="core">핵심 문항</button>
+        <button type="button" data-v="full">전체 문항</button>
+      </div>
+    </div>
+    <div class="field"><div class="row between"><b>단원</b><span class="row"><button type="button" class="link" id="all-on">모두 선택</button><button type="button" class="link" id="all-off">모두 해제</button></span></div>
+      <ul class="units" id="units"></ul>
+    </div>
+    <div class="field"><b>문제 수</b>
+      <div class="seg" id="count"></div>
+    </div>
+    <div class="field"><label class="check"><input type="checkbox" id="shuffle"> 문제 순서 섞기</label></div>
+    <p id="pool" class="muted" style="margin-top:12px"></p>
+    <div class="row" style="margin-top:10px"><button type="button" class="primary" id="start">시작하기</button></div>
+  </div>
+
+  <div class="panel">
+    <h2>다시 풀기</h2>
+    <p class="muted" style="font-size:.93rem">틀린 문제는 오답노트에 쌓이고, 오답노트로 풀어서 맞히면 빠져요. 위에서 고른 단원 안에서만 출제돼요.</p>
+    <div class="row" style="margin-top:8px">
+      <button type="button" id="start-wrong">오답노트 풀기</button>
+      <button type="button" id="start-star">★ 표시한 문제 풀기</button>
+      <button type="button" class="link" id="clear-wrong">오답노트 비우기</button>
+    </div>
+    <p id="store-note" class="muted hidden" style="font-size:.9rem"></p>
+  </div>
+  <p class="muted" style="font-size:.85rem">문제은행 갱신: <span id="built"></span> · <a href="../" style="color:var(--brand)">5지선다 모의고사로 가기</a></p>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="row between"><button type="button" class="link" id="quit">← 그만하고 결과 보기</button><span class="muted" id="live"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="panel">
+    <div class="meta"><span id="qmeta"></span><button type="button" class="star" id="star" aria-pressed="false" aria-label="별표 표시">☆</button></div>
+    <p class="stmt" id="stmt"></p>
+    <div id="fb" class="fb hidden" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <h1>결과</h1>
+  <div class="panel">
+    <div class="score" id="score"></div>
+    <p class="muted" id="score-sub"></p>
+    <table id="by-unit"></table>
+  </div>
+  <div class="row"><button type="button" class="primary" id="retry-wrong">틀린 문제만 다시 풀기</button><button type="button" id="home">처음으로</button></div>
+  <div class="panel" id="wrong-panel"><h2>틀린 문제</h2><div id="wrong-list"></div></div>
+</section>
+
+</div>
+
+<div class="dock hidden" id="dock"><div class="in" id="dock-in"></div></div>
+
+<script type="application/json" id="bank"></script>
+<script>
+const BANK=JSON.parse(document.getElementById('bank').textContent);
+const $=id=>document.getElementById(id);
+const COUNTS=[10,20,30,'all'];
+const UNIT=Object.fromEntries(BANK.units.map(u=>[u.id,u]));
+// ---------- 저장 (브라우저에 따라 막혀 있을 수 있음) ----------
+let storeOk=true;
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){storeOk=false;return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){storeOk=false;}}
+let wrongNote=load('ox_wrong',{});if(typeof wrongNote!=='object'||Array.isArray(wrongNote)||!wrongNote)wrongNote={};
+let stars=new Set(Array.isArray(load('ox_star',[]))?load('ox_star',[]):[]);
+const st=Object.assign({scope:'core',units:BANK.units.map(u=>u.id),count:20,shuffle:true},load('ox_settings',{}));
+if(!['core','full'].includes(st.scope))st.scope='core';
+if(!COUNTS.includes(st.count))st.count=20;
+st.units=(Array.isArray(st.units)?st.units:[]).filter(id=>UNIT[id]);
+const saveSt=()=>save('ox_settings',st);
+const keyOf=q=>`${q.scope}|${q.unit}|${q.n}`;
+// ---------- 마크다운 일부(굵게, 코드, ⚠) ----------
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/⚠/g,'<span class="warn">⚠</span>').replace(/\n/g,'<br>');
+// ---------- 설정 화면 ----------
+function allQs(scope){const out=[];for(const u of BANK.units)for(const q of u[scope])out.push({...q,unit:u.id,scope});return out;}
+const ALL={core:allQs('core'),full:allQs('full')};
+const BYKEY=Object.fromEntries([...ALL.core,...ALL.full].map(q=>[keyOf(q),q]));
+function renderSetup(){
+  $('built').textContent=BANK.built;
+  for(const b of $('scope').children)b.setAttribute('aria-pressed',b.dataset.v===st.scope);
+  $('units').innerHTML='';
+  for(const u of BANK.units){const n=u[st.scope].length;const li=document.createElement('li');
+    li.innerHTML=`<label><input type="checkbox" value="${u.id}" ${st.units.includes(u.id)?'checked':''}><span>${esc(u.title)}</span><small>${n}문항</small></label>`;
+    li.querySelector('input').onchange=e=>{st.units=e.target.checked?[...new Set([...st.units,u.id])]:st.units.filter(x=>x!==u.id);saveSt();renderSetup();};
+    $('units').append(li);}
+  $('count').innerHTML='';
+  for(const c of COUNTS){const b=document.createElement('button');b.type='button';b.textContent=c==='all'?'전부':`${c}문제`;b.setAttribute('aria-pressed',st.count===c);b.onclick=()=>{st.count=c;saveSt();renderSetup();};$('count').append(b);}
+  $('shuffle').checked=st.shuffle;
+  const pool=ALL[st.scope].filter(q=>st.units.includes(q.unit)).length;
+  const n=st.count==='all'?pool:Math.min(st.count,pool);
+  $('pool').textContent=pool?`고른 단원의 ${st.scope==='core'?'핵심':'전체'} 문항 ${pool}개 중 ${n}문제를 풀어요.`:'단원을 하나 이상 골라 주세요.';
+  $('start').disabled=!pool;
+  const sel=q=>st.units.includes(q.unit);
+  const wn=Object.keys(wrongNote).filter(k=>BYKEY[k]&&sel(BYKEY[k])).length, sn=[...stars].filter(k=>BYKEY[k]&&sel(BYKEY[k])).length;
+  $('start-wrong').textContent=`오답노트 풀기 (${wn})`;$('start-wrong').disabled=!wn;
+  $('start-star').textContent=`★ 표시한 문제 풀기 (${sn})`;$('start-star').disabled=!sn;
+  $('clear-wrong').classList.toggle('hidden',!Object.keys(wrongNote).length);
+  $('store-note').classList.toggle('hidden',storeOk);$('store-note').textContent='이 브라우저에서는 저장이 막혀 있어, 오답노트·별표가 창을 닫으면 사라질 수 있어요.';
+}
+for(const b of $('scope').children)b.onclick=()=>{st.scope=b.dataset.v;saveSt();renderSetup();};
+$('all-on').onclick=()=>{st.units=BANK.units.map(u=>u.id);saveSt();renderSetup();};
+$('all-off').onclick=()=>{st.units=[];saveSt();renderSetup();};
+$('shuffle').onchange=e=>{st.shuffle=e.target.checked;saveSt();};
+$('clear-wrong').onclick=()=>{if(confirm('오답노트를 모두 비울까요?')){wrongNote={};save('ox_wrong',wrongNote);renderSetup();}};
+// ---------- 풀이 ----------
+let run=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function begin(list,mode){
+  if(!list.length)return;
+  run={list,i:0,answers:[],mode,answered:false};
+  show('quiz');renderQ();
+}
+$('start').onclick=()=>{let pool=ALL[st.scope].filter(q=>st.units.includes(q.unit));if(st.shuffle)pool=shuffle(pool);begin(st.count==='all'?pool:pool.slice(0,st.count),'normal');};
+const fromKeys=keys=>{let l=keys.map(k=>BYKEY[k]).filter(q=>q&&st.units.includes(q.unit));return st.shuffle?shuffle(l):l;};
+$('start-wrong').onclick=()=>begin(fromKeys(Object.keys(wrongNote)),'wrong');
+$('start-star').onclick=()=>begin(fromKeys([...stars]),'star');
+function show(id){for(const s of ['setup','quiz','result'])$(s).classList.toggle('hidden',s!==id);$('dock').classList.toggle('hidden',id!=='quiz');window.scrollTo(0,0);if(id==='setup')renderSetup();}
+function renderQ(){
+  const q=run.list[run.i];run.answered=false;
+  const u=UNIT[q.unit];
+  $('qmeta').textContent=`${u.title} · ${q.scope==='core'?'핵심':'전체'} ${q.n}번`;
+  $('stmt').innerHTML=`<span class="muted">${run.i+1}.</span> ${md(q.q)}`;
+  $('fb').className='fb hidden';
+  const s=stars.has(keyOf(q));$('star').setAttribute('aria-pressed',s);$('star').textContent=s?'★':'☆';
+  $('prog').style.width=`${run.i/run.list.length*100}%`;
+  const right=run.answers.filter(a=>a.ok).length;
+  $('live').textContent=`${run.i+1} / ${run.list.length} · 맞힌 문제 ${right}`;
+  $('dock-in').innerHTML='<button type="button" class="ox o" data-a="O" aria-label="O (맞다)">O</button><button type="button" class="ox x" data-a="X" aria-label="X (틀리다)">X</button>';
+  for(const b of $('dock-in').children)b.onclick=()=>answer(b.dataset.a);
+}
+function answer(a){
+  if(run.answered)return;run.answered=true;
+  const q=run.list[run.i],ok=a===q.a,k=keyOf(q);
+  run.answers.push({q,pick:a,ok});
+  if(!ok)wrongNote[k]=(wrongNote[k]||0)+1;else if(run.mode==='wrong')delete wrongNote[k];
+  save('ox_wrong',wrongNote);
+  const fb=$('fb');fb.className=`fb ${ok?'good':'bad'}`;
+  fb.innerHTML=`<div class="head">${ok?'정답이에요':'아쉬워요, 틀렸어요'} — 정답 <span class="ans ${q.a}">${q.a}</span>${ok?'':` <span class="muted" style="font-weight:400">(고른 답 ${a})</span>`}</div><div class="exp">${md(q.e)}</div>`;
+  const last=run.i===run.list.length-1;
+  $('dock-in').innerHTML=`<button type="button" class="primary next">${last?'결과 보기':'다음 문제 →'}</button>`;
+  $('dock-in').firstChild.onclick=next;
+  $('live').textContent=`${run.i+1} / ${run.list.length} · 맞힌 문제 ${run.answers.filter(x=>x.ok).length}`;
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function next(){if(run.i<run.list.length-1){run.i++;renderQ();window.scrollTo(0,0);}else finish();}
+$('quit').onclick=()=>{if(!run.answers.length){show('setup');return;}finish();};
+$('star').onclick=()=>{const k=keyOf(run.list[run.i]);stars.has(k)?stars.delete(k):stars.add(k);save('ox_star',[...stars]);const s=stars.has(k);$('star').setAttribute('aria-pressed',s);$('star').textContent=s?'★':'☆';};
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hidden')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(!run.answered&&(k==='o'||k==='arrowleft'||k==='1'))answer('O');
+  else if(!run.answered&&(k==='x'||k==='arrowright'||k==='2'))answer('X');
+  else if(run.answered&&(k==='enter'||k===' '||k==='arrowright')){e.preventDefault();next();}
+});
+// ---------- 결과 ----------
+function finish(){
+  const A=run.answers,right=A.filter(a=>a.ok).length;
+  $('score').textContent=`${right} / ${A.length}`;
+  $('score-sub').textContent=`정답률 ${A.length?Math.round(right/A.length*100):0}%`+(A.length<run.list.length?` · ${run.list.length}문제 중 ${A.length}문제까지 풀었어요`:'');
+  const by={};for(const a of A){(by[a.q.unit]??={n:0,r:0}).n++;if(a.ok)by[a.q.unit].r++;}
+  $('by-unit').innerHTML='<tr><th>단원</th><th class="num">맞힘</th></tr>'+Object.entries(by).map(([u,v])=>`<tr><td>${esc(UNIT[u].title)}</td><td class="num">${v.r} / ${v.n}</td></tr>`).join('');
+  const W=A.filter(a=>!a.ok);
+  $('wrong-panel').classList.toggle('hidden',!W.length);$('retry-wrong').classList.toggle('hidden',!W.length);
+  $('wrong-list').innerHTML=W.map(a=>`<div class="wrong"><div class="muted" style="font-size:.88rem">${esc(UNIT[a.q.unit].title)} · ${a.q.scope==='core'?'핵심':'전체'} ${a.q.n}번 · 고른 답 ${a.pick}</div><p style="font-weight:650">${md(a.q.q)}</p><p>정답 <span class="ans ${a.q.a}">${a.q.a}</span></p><div class="exp">${md(a.q.e)}</div></div>`).join('');
+  run.wrong=W.map(a=>a.q);
+  $('prog').style.width='100%';
+  show('result');
+}
+$('retry-wrong').onclick=()=>begin(st.shuffle?shuffle(run.wrong):run.wrong,'retry');
+$('home').onclick=()=>show('setup');
+renderSetup();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>

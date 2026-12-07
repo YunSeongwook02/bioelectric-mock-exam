@@ -1,7 +1,7 @@
 name: 문제은행으로 index.html 다시 만들기
 on:
   push:
-    paths: ['md/**', 'template.html', 'build.py', 'sw.template.js']
+    paths: ['md/**', 'template.html', 'build.py', 'sw.template.js', 'ox/md/**', 'ox/template.html', 'ox/build.py', 'ox/sw.template.js']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,8 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python build.py
+      - run: python ox/build.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add index.html sw.js
+          git add index.html sw.js ox/index.html ox/sw.js
           git diff --cached --quiet || (git commit -m "문제은행 갱신: index.html 다시 만들기" && git push)
