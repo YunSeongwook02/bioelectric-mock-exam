@@ -134,7 +134,9 @@ if(!['core','full'].includes(st.scope))st.scope='core';
 if(!COUNTS.includes(st.count))st.count=20;
 st.units=(Array.isArray(st.units)?st.units:[]).filter(id=>UNIT[id]);
 const saveSt=()=>save('ox_settings',st);
-const keyOf=q=>`${q.scope}|${q.unit}|${q.n}`;
+// 문장 지문(hash)까지 키에 넣어, 문제은행이 바뀌어 같은 번호가 다른 문제가 되면 예전 기록이 자동으로 빠지게 한다
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36);};
+const keyOf=q=>`${q.scope}|${q.unit}|${q.n}|${hash(q.q)}`;
 // ---------- 마크다운 일부(굵게, 코드, ⚠) ----------
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/⚠/g,'<span class="warn">⚠</span>').replace(/\n/g,'<br>');
@@ -142,6 +144,11 @@ const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^
 function allQs(scope){const out=[];for(const u of BANK.units)for(const q of u[scope])out.push({...q,unit:u.id,scope});return out;}
 const ALL={core:allQs('core'),full:allQs('full')};
 const BYKEY=Object.fromEntries([...ALL.core,...ALL.full].map(q=>[keyOf(q),q]));
+// 예전 형식(번호만 있던 키) 정리: 바뀌지 않은 '전체' 문항은 새 키로 옮기고, 새로 바뀐 '핵심' 문항 기록은 버린다
+{const conv=k=>{const p=k.split('|');if(p.length!==3)return k;if(p[0]!=='full')return null;const q=ALL.full.find(x=>x.unit===p[1]&&String(x.n)===p[2]);return q?keyOf(q):null;};
+ const w={};for(const[k,v]of Object.entries(wrongNote)){const nk=conv(k);if(nk&&BYKEY[nk])w[nk]=v;}
+ const s=new Set([...stars].map(conv).filter(k=>k&&BYKEY[k]));
+ if(Object.keys(w).length!==Object.keys(wrongNote).length||s.size!==stars.size||Object.keys(w).some(k=>!(k in wrongNote))){wrongNote=w;stars=s;save('ox_wrong',wrongNote);save('ox_star',[...stars]);}}
 function renderSetup(){
   $('built').textContent=BANK.built;
   for(const b of $('scope').children)b.setAttribute('aria-pressed',b.dataset.v===st.scope);
